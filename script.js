@@ -22,3 +22,34 @@ function openProject(project) { const content = document.querySelector('#project
 function render(category) { gallery.replaceChildren(); projects.filter(p => category === 'All work' || p.category === category).forEach(p => { const button = node('button', 'project'); button.type = 'button'; button.append(artwork(p)); const info = node('div', 'project-info'); const details = node('div'); details.append(node('strong', '', p.name), node('small', '', p.type)); info.append(details, node('span', '', '↗')); button.append(info); button.addEventListener('click', () => openProject(p)); gallery.append(button); }); }
 ['All work', ...new Set(projects.map(p => p.category))].forEach(category => { const button = node('button', '', category); button.type = 'button'; button.setAttribute('aria-pressed', String(category === 'All work')); button.addEventListener('click', () => { filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button))); render(category); }); filters.append(button); });
 dialog.querySelector('.close').addEventListener('click', () => dialog.close()); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); document.querySelector('#year').textContent = new Date().getFullYear(); render('All work');
+
+// Submit inquiries without opening a mail application.
+const contactForm = document.querySelector('#contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const status = document.querySelector('#form-status');
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        if (contactForm.action.includes('YOUR_FORM_ID')) {
+            status.textContent = 'The contact form is not configured yet. Please try again later.';
+            return;
+        }
+        submitButton.disabled = true;
+        status.textContent = 'Sending your inquiry…';
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' }
+            });
+            if (!response.ok) throw new Error('Submission failed');
+            contactForm.reset();
+            status.textContent = 'Thank you! Your inquiry has been sent.';
+        } catch (error) {
+            status.textContent = 'Your inquiry could not be sent. Please try again.';
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
+
