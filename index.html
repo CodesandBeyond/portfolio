@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Brand & Form | Logo Design Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <a class="brand-logo" href="#home" aria-label="Home">
+            <img src="images/logo.png" alt="Studio Logo">
+        </a>
+        <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a
+                href="#services">Services</a><a class="pill" href="#contact">Let's talk ↗</a></nav>
+    </header>
+    <main id="home">
+        <section class="hero">
+            <div class="eyebrow"><i></i> INDEPENDENT LOGO & BRAND DESIGN</div>
+            <h1>Good brands.<br> <em>Distinct</em> identities.</h1>
+            <div class="hero-bottom">
+                <p>Thoughtful logo design for brands with personality, purpose, and a story worth telling.</p><a
+                    class="pill dark" href="#work">Explore my work ↓</a>
+            </div>
+        </section>
+        <section id="work" class="work">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow">01 / THE PORTFOLIO</div>
+                    <h2>Selected work<span>.</span></h2>
+                </div>
+                <p>A collection of visual identities and logo explorations.</p>
+            </div>
+            <div id="filters" class="filters" aria-label="Filter projects"></div>
+            <div id="gallery" class="gallery"></div>
+        </section>
+        <section id="about" class="about">
+            <div>
+                <div class="eyebrow">02 / BEHIND THE DESIGN</div>
+                <h2>Design with<br><em>intention.</em></h2>
+            </div>
+            <div>
+                <p class="large">I believe a great logo should feel unmistakably like the brand it represents.</p>
+                <p>My approach combines thoughtful typography, meaningful visual concepts, and carefully considered
+                    color to create identities that are distinctive, versatile, and memorable.</p><a href="#contact"
+                    class="text-link">Get to know me ↗</a>
+            </div>
+        </section>
+        <section id="services">
+            <div class="eyebrow">03 / WHAT I DO</div>
+            <h2>Made for your brand<span>.</span></h2>
+            <div class="services">
+                <article><small>01</small>
+                    <h3>Logo design</h3>
+                    <p>Custom wordmarks, symbols, monograms, and flexible logo variations.</p>
+                </article>
+                <article><small>02</small>
+                    <h3>Visual identity</h3>
+                    <p>Coordinated typography, color palettes, and visual elements.</p>
+                </article>
+                <article><small>03</small>
+                    <h3>Brand guidelines</h3>
+                    <p>Clear guidance for using your identity consistently across platforms.</p>
+                </article>
+            </div>
+        </section>
+        <section id="contact" class="contact">
+            <div class="eyebrow">04 / GET IN TOUCH</div>
+            <h2>Let's make something<br><em>memorable.</em></h2>
+            <p>Have a brand in mind? I'd love to hear about it.</p><a id="email-link" class="pill"
+                href="mailto:lumieredesignbrand@gmail.com">Start a project ↗</a>
+        </section>
+    </main>
+    <footer><a class="brand" href="#home">Lumiére</a><span>© <span id="year"></span> · Logo & brand design</span><a
+            href="#home">Back to top ↑</a></footer>
+    <dialog id="project-dialog" aria-labelledby="project-title"><button class="close"
+            aria-label="Close project">x</button>
+        <div id="project-content"></div>
+    </dialog>
+</body>
+
+</html>
