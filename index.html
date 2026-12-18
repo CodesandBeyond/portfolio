@@ -70,8 +70,21 @@
         <section id="contact" class="contact">
             <div class="eyebrow">04 / GET IN TOUCH</div>
             <h2>Let's make something<br><em>memorable.</em></h2>
-            <p>Have a brand in mind? I'd love to hear about it.</p><a id="email-link" class="pill"
-                href="mailto:lumieredesignbrand@gmail.com">Start a project ↗</a>
+            <p>Have a brand in mind? I'd love to hear about it.</p>
+            <form id="contact-form" class="contact-form" action="https://formspree.io/f/moewnekz" method="POST">
+                <div class="form-grid">
+                    <label>Full name<input name="name" autocomplete="name" required></label>
+                    <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+                    <label>Company or brand (optional)<input name="company" autocomplete="organization"></label>
+                    <label>Service of interest<select name="service" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option>Logo design</option><option>Visual identity</option><option>Brand guidelines</option><option>Other</option>
+                    </select></label>
+                </div>
+                <label>Project details<textarea name="message" rows="6" required></textarea></label>
+                <button class="pill" type="submit">Send inquiry ↗</button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
         </section>
     </main>
     <footer><a class="brand" href="#home">Lumiére</a><span>© <span id="year"></span> · Logo & brand design</span><a
