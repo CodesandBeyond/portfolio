@@ -385,3 +385,14 @@ a:focus-visible {
         transition: none !important
     }
 }
+/* Contact form */
+.contact-form { max-width: 760px; margin-top: 32px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.contact-form label { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 14px; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; padding: 13px; border: 1px solid #aeb5a9; border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
+.contact-form textarea { resize: vertical; }
+.contact-form :is(input, select, textarea):focus-visible { outline: 3px solid #e7ad94; outline-offset: 3px; }
+.contact-form button { background: var(--paper); color: var(--ink); }
+.contact-form button:disabled { opacity: .6; cursor: wait; }
+#form-status { max-width: none; }
+@media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; gap: 0; } }
